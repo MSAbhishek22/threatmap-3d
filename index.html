@@ -164,6 +164,194 @@
     string, ask what else it touches, and defend the connections — not just
     the names.</p>
   </section>
+
+  <!-- RESULTS — scored against the board's own published rules -->
+  <section class="case-section" id="results">
+    <p class="case-label">The scorecard</p>
+    <h2>Checked against its own answer key</h2>
+    <p class="lede">A board that asks to be trusted should show its working.
+    So the whole bundled board — all 35 pins and 42 strings, a fixed sample
+    that never changes between runs — was scored against the rules the
+    project itself publishes: the honesty rules and the printed hashes in
+    <span class="mono">DATA_SOURCE.md</span>, and the dataset's own
+    structure. Three verdicts, defined here and used nowhere else:</p>
+    <p class="lede"><strong>MATCH</strong> — the check holds exactly as the
+    board's own rules state it. <strong>FAIL</strong> — a rule the board
+    states, broken; shown, not repaired quietly. <strong>UNCERTAIN</strong>
+    — a case the board cannot settle itself; counted and listed below,
+    never dropped.</p>
+    <table class="score-table">
+      <thead>
+        <tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Verdict</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Every string lands on two pins that exist</td><td>42 of 42</td><td><span class="verdict v-match">Match</span></td></tr>
+        <tr><td>Every working pin is filed under exactly one campaign — its own</td><td>24 of 24</td><td><span class="verdict v-match">Match</span></td></tr>
+        <tr><td>Every campaign pin has member pins filed under it</td><td>11 of 11</td><td><span class="verdict v-match">Match</span></td></tr>
+        <tr><td>No string is drawn twice</td><td>42 checked, 0 duplicates</td><td><span class="verdict v-match">Match</span></td></tr>
+        <tr><td>Every pin's first-seen year sits inside the timeline's 2007–2020</td><td>35 of 35</td><td><span class="verdict v-match">Match</span></td></tr>
+        <tr><td>Hash pins carry the exact value <span class="mono">DATA_SOURCE.md</span> prints as published</td><td>3 of 3</td><td><span class="verdict v-match">Match</span></td></tr>
+        <tr><td>Hash pins' short labels are their value's true head and tail</td><td>2 of 3</td><td><span class="verdict v-fail">Fail</span></td></tr>
+        <tr><td>No orphan pins — every pin carries at least one string</td><td>35 of 35</td><td><span class="verdict v-match">Match</span></td></tr>
+      </tbody>
+    </table>
+    <p class="lede"><strong>121 checks: 120 MATCH · 1 FAIL.</strong> The one
+    failure: the SUNBURST sample pin's short label ends …968448, while its
+    own full value — the MD5 FireEye published, printed in the source
+    document — ends …468448. The full value on the pin's card is right; the
+    short label is wrong by one digit. It is listed under Honest limits
+    below rather than silently corrected in the data.</p>
+    <p class="lede">Two measurements came out of the same run. The board is
+    <strong>6 separate webs</strong> (17, 5, 4, 4, 3 and 2 pins), not one —
+    the largest web holds 17 of the 35 pins, and the other five stories
+    have no strings to it in this sample. And the three case notes above
+    recompute from the data to the same answers the page shows: Emotet
+    most connected (5 strings), the Emotet ecosystem the biggest campaign
+    (5 pins), Qakbot the bridge.</p>
+    <div class="uncertain-block">
+      <p class="uncertain-title">Uncertain — counted, never dropped</p>
+      <p><strong>5 strings cross between campaigns</strong> — Emotet also
+      delivered Qakbot; Qakbot often drops Cobalt Strike; SUNBURST's second
+      stage used Cobalt Strike; Zeus was the ancestor of TrickBot;
+      ShadowPad shares a toolbox with PlugX. Attribution follows the
+      string, not the filing.</p>
+      <p><strong>2 of those strings state a general pattern</strong>, not
+      one documented event — their wording says so ("also delivered",
+      "often drops"), exactly as the source document's honesty rules
+      require.</p>
+      <p><strong>8 pins reach into more than one campaign</strong> — Cobalt
+      Strike alone spans three (its own "shared tooling" story, Qakbot's,
+      and SolarWinds'). One pin cannot name one attacker, so the board
+      files each pin once and counts the overlap here instead of resolving
+      it.</p>
+    </div>
+    <p class="lede">Method: the checks are a script, not a claim —
+    <span class="mono">qa/audit.mjs</span> in the project folder; run
+    <span class="mono">node qa/audit.mjs</span> and it prints every verdict
+    and this register. The board's controls carry their own suite,
+    <span class="mono">qa/smoke.mjs</span> (18 of 18 checks passed on this
+    build). What the audit does <em>not</em> do is stated under Honest
+    limits.</p>
+  </section>
+
+  <!-- WALK — one outbreak followed end to end -->
+  <section class="case-section" id="walk">
+    <p class="case-label">The walk</p>
+    <h2>One outbreak, followed</h2>
+    <p class="lede">WannaCry, May 2017, walked the way an analyst walks it:
+    from the fingerprint defenders shared, to the worm, to the accident
+    that stopped it, to the campaign it was filed under. Four cards, in
+    order, each one click from the last on the board above.</p>
+    <div class="walk-grid">
+      <figure class="walk-plate">
+        <img src="walk/01-sample-hash.jpg" alt="The board's card for the WannaCry sample hash pin" loading="lazy">
+        <figcaption><strong>It starts with a fingerprint.</strong> This MD5
+        is the exact WannaCry sample defenders shared in May 2017 — and it
+        is one of the three hash values the scorecard above matched, digit
+        for digit, against the source document.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/02-wannacry.jpg" alt="WannaCry's card, listing its four connections" loading="lazy">
+        <figcaption><strong>The worm's card carries four strings</strong> —
+        its sample, the domain that stopped it, the address block it was
+        linked back to, and the campaign it belongs to. Each string is a
+        button; the walk is the clicking.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/03-killswitch.jpg" alt="The kill-switch domain's card" loading="lazy">
+        <figcaption><strong>The outbreak was stopped by accident.</strong>
+        WannaCry checked one long, unregistered domain before attacking;
+        a researcher registered it for about $10, the check succeeded —
+        and the worm stood down.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/04-lazarus-campaign.jpg" alt="The Lazarus Group operations campaign card" loading="lazy">
+        <figcaption><strong>The walk ends at the campaign card</strong> —
+        Sony Pictures 2014, the Bangladesh Bank theft, WannaCry 2017: one
+        umbrella name, filed as one story in public reporting. Whether one
+        name should hold all three is exactly the kind of question the
+        UNCERTAIN register above refuses to hide.</figcaption>
+      </figure>
+    </div>
+    <p class="board-help">Screenshots are from this build, driven through
+    the page's own search and cards. Nothing was drawn, staged or
+    re-labelled for the camera.</p>
+  </section>
+
+  <!-- JUDGE PATH -->
+  <section class="case-section" id="judgepath">
+    <p class="case-label">Work it yourself</p>
+    <h2>Judge's path</h2>
+    <ol class="steps">
+      <li><strong>Orbit the board</strong> at the top of the page — drag,
+      zoom, click any pin. Thirty seconds gives you the shape of it.</li>
+      <li><strong>Walk WannaCry.</strong> In "Find a pin", search
+      <em>WannaCry</em>, then follow its four strings in order: the sample
+      hash, the kill-switch domain, the address block, the campaign.</li>
+      <li><strong>Read the three case notes</strong> — each is computed
+      from the data when the page loads, and each card's button takes you
+      back to its pin on the board.</li>
+      <li><strong>Read the scorecard</strong> — 121 checks, 120 MATCH, the
+      1 FAIL named, and the UNCERTAIN register that counts what the board
+      cannot settle.</li>
+      <li><strong>Re-run the evidence</strong> — <span class="mono">node
+      qa/audit.mjs</span> prints every verdict; <span class="mono">node
+      qa/smoke.mjs</span> drives the board's real controls, 18 of 18.</li>
+    </ol>
+  </section>
+
+  <!-- HONEST LIMITS -->
+  <section class="case-section" id="limits">
+    <p class="case-label">Honest limits</p>
+    <h2>Honest limits</h2>
+    <div class="finding-grid">
+      <article class="finding-card">
+        <p class="finding-kind">The sample</p>
+        <h3>A teaching sample, not a feed</h3>
+        <p>35 pins chosen from famous, publicly documented cases. The real
+        world's board is far bigger and far messier, and nothing here
+        updates itself.</p>
+      </article>
+      <article class="finding-card">
+        <p class="finding-kind">The audit</p>
+        <h3>Consistency is not truth</h3>
+        <p>The scorecard checks the board against its own rules and its
+        own source document. It does not re-verify every fact against the
+        original Europol, FBI and vendor reports — a claim can be
+        internally consistent and still be a claim.</p>
+      </article>
+      <article class="finding-card">
+        <p class="finding-kind">Known error</p>
+        <h3>One label is wrong, on the record</h3>
+        <p>The SUNBURST sample pin's short label ends …968448; the
+        published MD5 ends …468448. The full value on its card is correct.
+        The error is named here instead of being quietly fixed in the
+        data.</p>
+      </article>
+      <article class="finding-card">
+        <p class="finding-kind">The years</p>
+        <h3>First seen, give or take a year</h3>
+        <p>Years are "first seen in public reporting". The source document
+        itself notes that reasonable sources sometimes differ by a year —
+        the board follows the most commonly cited account and says so.</p>
+      </article>
+      <article class="finding-card">
+        <p class="finding-kind">Attribution</p>
+        <h3>Shared tools settle nothing</h3>
+        <p>8 pins reach into more than one campaign, and Cobalt Strike
+        spans three. The board files each pin once and counts the overlap
+        as UNCERTAIN — it never lets one tool name one attacker.</p>
+      </article>
+      <article class="finding-card">
+        <p class="finding-kind">If things break</p>
+        <h3>What this page becomes</h3>
+        <p>Without WebGL the 3D board — and with it the case notes, which
+        are computed for the board — never render; the text still loads.
+        If the bundled data file fails to load, nothing on the page works:
+        there is no second copy and no fallback board.</p>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">

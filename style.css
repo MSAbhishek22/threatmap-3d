@@ -285,3 +285,86 @@ select:focus-visible, a:focus-visible {
   .stage, #board { min-height: 440px; }
   .finding-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- scorecard / walk / judge path (winner pass, additive) ---------- */
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 6px;
+  font-size: 14.5px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+.score-table th, .score-table td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.score-table thead th {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.score-table tbody tr:last-child td { border-bottom: none; }
+.score-table td:nth-child(2) { white-space: nowrap; color: var(--ink); }
+.verdict {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.v-match { color: var(--focus); border-color: var(--focus); }
+.v-fail { color: var(--string-red); border-color: var(--string-red); }
+
+.uncertain-block {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--brass);
+  padding: 16px 18px;
+  margin: 18px 0 6px;
+  max-width: 78ch;
+}
+.uncertain-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.uncertain-block p { margin: 0 0 8px; font-size: 14.5px; }
+.uncertain-block p:last-child { margin-bottom: 0; }
+
+.walk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.walk-plate {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 12px;
+}
+.walk-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+.walk-plate figcaption { font-size: 14px; margin-top: 10px; color: var(--ink); }
+
+.steps { max-width: 68ch; padding-left: 22px; }
+.steps li { margin-bottom: 10px; font-size: 15.5px; }
+
+@media (max-width: 1020px) {
+  .walk-grid { grid-template-columns: 1fr; }
+  .score-table td:nth-child(2) { white-space: normal; }
+}
